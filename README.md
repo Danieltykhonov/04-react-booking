@@ -1,44 +1,68 @@
-# Guest House Admin — шаблон домашнього завдання 4
+# Guest House Admin
 
-Шаблон для домашнього завдання 4 курсу React: форма бронювання кімнати.
+A booking form for guest house staff. The administrator picks a room, fills in the guest's details and sends the booking to a REST API.
 
-## Що вже є в шаблоні
+Built as a learning project during the GoIT Fullstack course.
 
-- проєкт на Vite: React, TypeScript, React Compiler, ESLint;
-- встановлені `modern-normalize`, `react-hook-form`, `zod`, `@hookform/resolvers` і `sonner`; у `src/main.tsx` підключено `modern-normalize` і глобальні стилі `src/index.css`;
-- аліас `@/` для папки `src`: імпорти з інших папок пиши через `@/`, файли з тієї ж папки — через `./`;
-- компоненти `App` і `BookingForm` з готовою розміткою;
-- готові стилі всіх компонентів у файлах `.module.css` у папках `src/components`;
-- файл `.env.example` з адресою бекенду; `.env` уже додано в `.gitignore`.
+**Live demo:** ADD_YOUR_VERCEL_LINK
 
-Стилі писати не треба. Компоненти `App` і `BookingForm` уже мають розмітку і стилі, ти додаєш до них логіку. Сервіс запитів, типи і `src/vite-env.d.ts` ти створюєш сам.
+## Features
 
-## Як почати
+- Room list loaded from the server, with the capacity of each room
+- Validation of every field, with messages shown under the field
+- Check-in date cannot be in the past
+- Submit button is disabled while the request is running
+- Success notification with the guest name and check-in date
+- Server errors shown above the button, and the form keeps the entered data
+- Labels linked to their fields for better accessibility
 
-1. Натисни **Use this template** → **Create a new repository** і створи репозиторій `04-react-booking` у своєму акаунті.
-2. Склонуй свій репозиторій і встанови залежності:
+## Tech stack
+
+- React
+- TypeScript
+- Vite
+- React Hook Form
+- Zod
+- Sonner
+- CSS Modules
+
+## Run locally
+
+1. Clone the repository and install the dependencies:
 
    ```bash
    npm install
    ```
 
-3. Скопіюй `.env.example` у `.env`:
+2. Create a `.env` file in the project root:
 
-   ```bash
-   cp .env.example .env
+   ```
+   VITE_API_URL=https://room-booking-api.goit.study
    ```
 
-4. Запусти проєкт:
+3. Start the project:
 
    ```bash
    npm run dev
    ```
 
-## Перевірка перед здачею
+The API is a training one: it checks the data but does not save bookings.
 
-```bash
-npm run lint
-npm run build
-```
+## Roadmap
 
-Обидві команди мають виконатися без помилок.
+- [x] Load rooms from the API
+- [x] Form validation with Zod
+- [x] Send bookings and handle server errors
+- [ ] List of created bookings
+- [ ] Total price based on the room and number of nights
+- [ ] Editing and cancelling a booking
+
+## What I practised
+
+- Connecting a Zod schema to React Hook Form
+- Working with async requests and their loading and error states
+- Typing props, form data and API responses in TypeScript
+
+## Author
+
+Danylo Tykhonov: [GitHub](https://github.com/Danieltykhonov) · [LinkedIn](https://www.linkedin.com/in/danylo-tykhonov-b85a0b166)
