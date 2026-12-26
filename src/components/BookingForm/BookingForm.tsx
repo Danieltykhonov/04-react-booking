@@ -64,10 +64,10 @@ export function BookingForm({ rooms }: BookingFormProps) {
   });
 
   useEffect(() => {
-    if (isSubmitSuccessful) {
+    if (isSubmitSuccessful && !errors.root) {
       reset();
     }
-  }, [isSubmitSuccessful, reset]);
+  }, [isSubmitSuccessful, errors.root, reset]);
 
   const handleFormSubmit = async (data: BookingFormData) => {
     try {
